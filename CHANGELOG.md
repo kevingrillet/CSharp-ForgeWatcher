@@ -97,6 +97,8 @@ suit [SemVer](https://semver.org/lang/fr/). Les catégories utilisées sont *Ajo
 
 ### Modifié
 
+- Compiler avec .NET 10 LTS et les dépendances Microsoft 10.x. La distribution légère requiert le runtime .NET 10 Desktop (x64).
+
 - **Le projet s'appelle Forge Watcher** (ADR-0006) : dépôt `CSharp-ForgeWatcher`, exécutable
   `ForgeWatcher.exe`, données dans `%APPDATA%\ForgeWatcher`. « PR Watcher » ne décrivait plus
   que la moitié du travail : l'application surveille aussi les pipelines, sur trois forges, et

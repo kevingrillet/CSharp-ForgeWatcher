@@ -4,8 +4,8 @@
 #     dotnet restore -> dotnet build -c Release -> dotnet format --verify-no-changes
 #     -> dotnet test -c Release
 #
-# PRÉREQUIS : un runner Windows portant le tag « windows » et disposant du SDK .NET 9
-# (>= 9.0.200, indispensable pour lire le fichier solution au format .slnx).
+# PRÉREQUIS : un runner Windows portant le tag « windows » et disposant du SDK .NET 10
+# pour compiler la solution au format .slnx.
 # Sans ce runner, les tâches « ...:windows » restent en attente indéfiniment.
 # La tâche facultative « compilation-partielle:linux » permet malgré tout de valider
 # la partie multiplateforme du code (voir le commentaire de cette tâche et docs/CI.md).
@@ -142,13 +142,13 @@ tests:windows:
 # À quoi ça sert : dépanner quand aucun runner Windows n'est disponible.
 #
 # Ce qui est vérifié : uniquement les projets multiplateformes, c'est-à-dire
-#   - CSharpForgeWatcher.Domain       (net9.0)
-#   - CSharpForgeWatcher.Application  (net9.0)
-#   - CSharpForgeWatcher.Tests        (net9.0, référence les deux précédents)
+#   - CSharpForgeWatcher.Domain       (net10.0)
+#   - CSharpForgeWatcher.Application  (net10.0)
+#   - CSharpForgeWatcher.Tests        (net10.0, référence les deux précédents)
 #
 # Ce qui n'est PAS vérifié, et ne peut pas l'être sur Linux :
-#   - CSharpForgeWatcher.Infrastructure (net9.0-windows : DPAPI, registre Windows)
-#   - CSharpForgeWatcher.Ui             (net9.0-windows10.0.17763.0 : WinForms, toasts)
+#   - CSharpForgeWatcher.Infrastructure (net10.0-windows : DPAPI, registre Windows)
+#   - CSharpForgeWatcher.Ui             (net10.0-windows10.0.17763.0 : WinForms, toasts)
 #   - la mise en forme (dotnet format), car le contrôle des fins de ligne CRLF
 #     échouerait sur une copie de travail Linux (voir plus haut)
 #
