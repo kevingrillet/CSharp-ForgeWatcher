@@ -70,19 +70,19 @@ La solution ne compile **que** sur Windows :
 
 | Projet | Cible | Compile sur Linux ? |
 | --- | --- | --- |
-| `CSharpForgeWatcher.Domain` | `net9.0` | oui |
-| `CSharpForgeWatcher.Application` | `net9.0` | oui |
-| `CSharpForgeWatcher.Tests` | `net9.0` | oui |
-| `CSharpForgeWatcher.Infrastructure` | `net9.0-windows` | non (DPAPI, registre) |
-| `CSharpForgeWatcher.Ui` | `net9.0-windows10.0.17763.0` | non (WinForms, toasts) |
+| `CSharpForgeWatcher.Domain` | `net10.0` | oui |
+| `CSharpForgeWatcher.Application` | `net10.0` | oui |
+| `CSharpForgeWatcher.Tests` | `net10.0` | oui |
+| `CSharpForgeWatcher.Infrastructure` | `net10.0-windows` | non (DPAPI, registre) |
+| `CSharpForgeWatcher.Ui` | `net10.0-windows10.0.17763.0` | non (WinForms, toasts) |
 
-Le SDK est installé par `actions/setup-dotnet@v4` avec `dotnet-version: 9.0.x`.
+Le SDK est installé par `actions/setup-dotnet@v4` avec `dotnet-version: 10.0.x`.
 
 ### GitLab : un runner Windows taggé `windows`
 
 Les trois tâches Windows portent `tags: [windows]`. Le runner doit fournir :
 
-- **le SDK .NET 9, version 9.0.200 minimum** — le fichier solution est au format
+- **le SDK .NET 10** — le fichier solution est au format
   `.slnx`, que les SDK antérieurs ne savent pas lire ;
 - un exécuteur `shell` (PowerShell) ou `docker-windows`.
 
@@ -118,7 +118,7 @@ une validation complète.
 
 ## 5. Reproduire la CI en local
 
-Prérequis : SDK .NET 9 (>= 9.0.200) sur Windows. À exécuter depuis la racine du dépôt.
+Prérequis : SDK .NET 10 sur Windows. À exécuter depuis la racine du dépôt.
 
 ```powershell
 # 1. Restauration (mêmes sources que la CI)
@@ -228,7 +228,7 @@ dotnet format CSharp-ForgeWatcher.slnx
 `CSharp-ForgeWatcher.slnx` utilise le nouveau format XML de solution, lu par le SDK
 .NET **à partir de la version 9.0.200**. `dotnet restore`, `build`, `test` et
 `format` l'acceptent tous ; un SDK plus ancien échouera dès la restauration. C'est
-pour cette raison que `dotnet-version: 9.0.x` est demandé côté GitHub et que le
+pour cette raison que `dotnet-version: 10.0.x` est demandé côté GitHub et que le
 runner GitLab doit être maintenu à jour.
 
 ### Cache NuGet
@@ -263,7 +263,7 @@ que le binaire livré porte le même numéro que la release.
 Un tag contenant un tiret (`v1.1.0-beta.1`) crée automatiquement une **préversion**.
 
 L'archive est **framework-dependent** : légère (~2 Mo), mais le poste cible doit
-avoir le **runtime .NET 9 Desktop (x64)**. Pour un exécutable autonome, remplacer
+avoir le **runtime .NET 10 Desktop (x64)**. Pour un exécutable autonome, remplacer
 `--self-contained false` par `--self-contained true` dans `release.yml`.
 
 ### Quels secrets faut-il configurer ?

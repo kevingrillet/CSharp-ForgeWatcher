@@ -49,10 +49,10 @@ jobs:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
 
-      - name: Installation du SDK .NET 9
+      - name: Installation du SDK .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Cache des paquets NuGet
         uses: actions/cache@v6

@@ -2,10 +2,10 @@
 
   <!--
     Propriétés communes à tous les projets de la solution.
-    Chaque projet peut surcharger ce qu'il veut (ex : l'UI cible net9.0-windows*).
+    Chaque projet peut surcharger ce qu'il veut (ex : l'UI cible net10.0-windows*).
   -->
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>

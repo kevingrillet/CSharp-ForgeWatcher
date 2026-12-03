@@ -73,7 +73,7 @@ dans une réponse sur votre PR donne une notification « Vous êtes mentionné �
 ### Prérequis
 
 * Windows 10 (1809+) ou Windows 11
-* [SDK .NET 9](https://dotnet.microsoft.com/download) **≥ 9.0.200** pour compiler
+* [SDK .NET 10](https://dotnet.microsoft.com/download) pour compiler
   (nécessaire pour lire la solution `.slnx`). L'exécutable publié n'a besoin que du
   *runtime*, ou de rien du tout en mode autonome.
 
@@ -382,7 +382,7 @@ Détails, prérequis de runner et commandes équivalentes en local :
 [`docs/CI.md`](docs/CI.md). Dependabot est configuré pour les paquets NuGet et les actions.
 
 > La solution ne compile **que sur Windows** (WinForms, DPAPI, registre) : les runners
-> doivent être Windows avec un SDK ≥ 9.0.200. Sur Linux, seuls `Domain`, `Application` et
+> doivent être Windows avec le SDK .NET 10. Sur Linux, seuls `Domain`, `Application` et
 > les tests sont compilables.
 
 ---
@@ -395,7 +395,7 @@ publication dans `publish/`, à la racine du dépôt. Le dossier de sortie est v
 pour qu'aucun fichier d'une publication précédente ne parte dans la livraison.
 
 ```powershell
-.\scripts\publier.ps1                        # version légère : runtime .NET 9 Desktop requis
+.\scripts\publier.ps1                        # version légère : runtime .NET 10 Desktop requis
 .\scripts\publier.ps1 -Autonome              # exécutable unique et autonome (~150 Mo)
 .\scripts\publier.ps1 -Version 1.2.3         # grave ce numéro dans le binaire
 .\scripts\publier.ps1 -Sortie D:\livraisons  # autre dossier de sortie
@@ -410,7 +410,7 @@ dotnet publish src/CSharpForgeWatcher.Ui -c Release -r win-x64 --self-contained 
 dotnet publish src/CSharpForgeWatcher.Ui -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-Elles écrivent dans `src/CSharpForgeWatcher.Ui/bin/Release/net9.0-windows10.0.17763.0/win-x64/publish/`
+Elles écrivent dans `src/CSharpForgeWatcher.Ui/bin/Release/net10.0-windows10.0.17763.0/win-x64/publish/`
 et non dans `publish/`.
 
 Dans les deux cas : copiez le dossier où vous voulez, lancez `ForgeWatcher.exe`, puis cochez

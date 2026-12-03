@@ -7,7 +7,7 @@
 #                -> archive .zip -> création de la release GitHub avec l'archive attachée.
 #
 # L'application est publiée en « framework-dependent » (--self-contained false) :
-# l'archive est légère (~2 Mo) mais le poste cible doit avoir le runtime .NET 9 Desktop.
+# l'archive est légère (~2 Mo) mais le poste cible doit avoir le runtime .NET 10 Desktop.
 # Pour un exécutable autonome, passer --self-contained true (archive ~150 Mo).
 
 name: Release
@@ -30,7 +30,7 @@ env:
 jobs:
   publier:
     name: Publication de l'exécutable Windows
-    # Runner Windows obligatoire : le projet Ui est du WinForms (net9.0-windows10.0.17763.0).
+    # Runner Windows obligatoire : le projet Ui est du WinForms (net10.0-windows10.0.17763.0).
     runs-on: windows-latest
     timeout-minutes: 30
 
@@ -38,10 +38,10 @@ jobs:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
 
-      - name: Installation du SDK .NET 9
+      - name: Installation du SDK .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Cache des paquets NuGet
         uses: actions/cache@v6
@@ -115,7 +115,7 @@ jobs:
             ## Installation
 
             1. Télécharger `${{ steps.version.outputs.archive }}` puis décompresser l'archive.
-            2. Vérifier que le **runtime .NET 9 Desktop (x64)** est installé sur le poste.
+            2. Vérifier que le **runtime .NET 10 Desktop (x64)** est installé sur le poste.
             3. Lancer `ForgeWatcher.exe`.
 
             Le détail des changements est dans le `CHANGELOG.md` du dépôt.

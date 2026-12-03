@@ -23,6 +23,12 @@ updates:
     commit-message:
       prefix: "deps"
       include: scope
+    # Conserver la ligne .NET LTS. Les montées majeures se décident manuellement.
+    ignore:
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Security.Cryptography.ProtectedData"
+        update-types: ["version-update:semver-major"]
     # Les paquets versionnés ensemble par Microsoft sont regroupés dans une seule PR :
     # les monter séparément produit des combinaisons de versions jamais testées.
     groups:

@@ -8,7 +8,7 @@
 |---|---|
 | **Version** | 1.0 |
 | **Statut** | Implémenté |
-| **Plateforme** | Windows 10 1809+ / Windows 11, .NET 9 |
+| **Plateforme** | Windows 10 1809+ / Windows 11, .NET 10 |
 | **Type** | Application de bureau résidente (zone de notification) |
 
 ---
